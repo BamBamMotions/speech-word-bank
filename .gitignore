@@ -1,0 +1,9 @@
+# secrets and personal data
+settings.json
+# downloaded / generated
+node_modules/
+models/
+model-cache/
+engines/whisper/
+*.log
+sessions/*.xml

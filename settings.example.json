@@ -1,0 +1,10 @@
+{
+ "deepgramKey": "",
+ "language": "en-US",
+ "engine": "dg",
+ "model": "",
+ "steady": true,
+ "mode": "light",
+ "accent": "indigo",
+ "glossary": ""
+}
