@@ -56,11 +56,12 @@ function collapseRepeats(text){
   }
   return {text:w.join(' '),hits};
 }
-// Whisper is much more accurate when the phrase is at a healthy volume: bring the loudest point to about 0.9 (at most 20x), add a little silence each side.
+// Whisper is much more accurate when the phrase is at a healthy volume. Gain is set from the average loudness (not the loudest point, so one bump or click
+// cannot stop a quiet voice being lifted): target level 0.08, between 1x and 20x, never past full scale. A little silence is added each side.
 function prepAudio(s){
-  let peak=0; for(let i=0;i<s.length;i++){ const v=Math.abs(s[i]); if(v>peak) peak=v; }
-  const gain=peak>0.005?Math.min(0.9/peak,20):1, pad=Math.round(SR*.2), o=new Float32Array(s.length+pad*2);
-  for(let i=0;i<s.length;i++) o[pad+i]=s[i]*gain;
+  let sum=0; for(let i=0;i<s.length;i++) sum+=s[i]*s[i];
+  const r=Math.sqrt(sum/Math.max(1,s.length)), gain=r>0.001?Math.max(1,Math.min(0.08/r,20)):1, pad=Math.round(SR*.2), o=new Float32Array(s.length+pad*2);
+  for(let i=0;i<s.length;i++){ const v=s[i]*gain; o[pad+i]=v>.98?.98:v<-.98?-.98:v; }
   return o;
 }
 const LOGF=path.join(__dirname,'..','listen.log'); try{ require('fs').writeFileSync(LOGF,''); }catch(e){}
