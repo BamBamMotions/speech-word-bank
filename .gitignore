@@ -7,3 +7,4 @@ model-cache/
 engines/whisper/
 *.log
 sessions/*.xml
+test-result.txt

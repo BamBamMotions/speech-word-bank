@@ -63,7 +63,8 @@ function prepAudio(s){
   for(let i=0;i<s.length;i++) o[pad+i]=s[i]*gain;
   return o;
 }
-const log=(...a)=>console.log('  [listen]',...a);
+const LOGF=path.join(__dirname,'..','listen.log'); try{ require('fs').writeFileSync(LOGF,''); }catch(e){}
+const log=(...a)=>{ console.log('  [listen]',...a); try{ require('fs').appendFileSync(LOGF,new Date().toISOString().slice(11,19)+' '+a.join(' ')+'\n'); }catch(e){} }; // listen.log: send this file if results are bad
 const clean=t=>String(t||'').replace(/\s+/g,' ').trim();
 
 function pipeline(decode0,opts,emit){

@@ -58,7 +58,7 @@ async function create(m,opts,emit){
   const decode0=async(s,o)=>{
     const fd=new FormData();
     const wb=wav(s); fd.append('file',new Blob([wb],{type:'audio/wav'}),'a.wav');
-    if(process.env.WHISPER_DEBUG_WAV==='1'){ try{ const dd=path.join(DIR,'debug'); fs.mkdirSync(dd,{recursive:true}); fs.writeFileSync(path.join(dd,Date.now()+(o.final?'-final':'-live')+'.wav'),wb); }catch(e){} } // test a saved phrase with whisper-cli.exe fd.append('response_format','json'); fd.append('language',lang);
+    if(o.final&&process.env.WHISPER_DEBUG_WAV!=='0'){ try{ const dd=path.join(DIR,'debug'); fs.mkdirSync(dd,{recursive:true}); fs.writeFileSync(path.join(dd,Date.now()+'.wav'),wb); const old=fs.readdirSync(dd).filter(f=>/\.wav$/.test(f)).sort(); while(old.length>20) fs.unlinkSync(path.join(dd,old.shift())); }catch(e){} } // last 20 phrases kept so test-last.bat can re-read the newest one fd.append('response_format','json'); fd.append('language',lang);
     fd.append('temperature','0.0'); fd.append('temperature_inc','0.0'); // no random retries: they slow things down and add wrong words fd.append('suppress_nst','true');
     if(o.final&&beam>1) fd.append('beam_size',String(beam));
     if(o.prompt) fd.append('prompt',o.prompt);

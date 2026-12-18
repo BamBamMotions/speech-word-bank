@@ -42,4 +42,7 @@ WHISPER TUNING (environment variables, set before start.bat runs node, e.g. "set
   WHISPER_BEAM       1 = fast greedy (default), 3-5 = slower, slightly more accurate
   WHISPER_LIVE=1     show live preview while speaking (uses a lot of CPU)
   WHISPER_CONTEXT=1  give Whisper the previous lines as context (can cause repeated phrases)
-  WHISPER_DEBUG_WAV=1 save each phrase to engines\whisper\debug so you can test it with whisper-cli.exe
+  WHISPER_DEBUG_WAV=0 stop saving the last 20 phrases to engines\whisper\debug (saving is on by default)
+
+IF TEXT IS BAD: speak a sentence, stop, then double-click test-last.bat. It plays the last phrase and shows what Whisper reads from it.
+  The program also writes listen.log in this folder (levels and results). Send that file when asking for help.
